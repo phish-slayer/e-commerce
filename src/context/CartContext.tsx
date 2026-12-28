@@ -1,5 +1,5 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
-import { Product } from '../data';
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { Product, products } from '../data';
 
 export interface CartItem {
   product: Product;
@@ -18,8 +18,34 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const STORAGE_KEY = 'ember-brew-cart';
+
+// Only ids and quantities are stored, so prices always come from the current catalogue
+function loadCart(): CartItem[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.flatMap((entry) => {
+      const product = products.find((p) => p.id === entry?.id);
+      const isValid = product && Number.isInteger(entry.quantity) && entry.quantity > 0;
+      return isValid ? [{ product, quantity: entry.quantity }] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartItem[]>(loadCart);
+
+  useEffect(() => {
+    const saved = items.map(({ product, quantity }) => ({ id: product.id, quantity }));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch {
+      // Storage is off or full: the cart still works for this visit
+    }
+  }, [items]);
 
   const addToCart = (product: Product) => {
     setItems((prev) => {
