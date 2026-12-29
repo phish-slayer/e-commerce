@@ -10,8 +10,9 @@ interface CheckoutProps {
 type Step = 'details' | 'payment' | 'confirmation';
 
 export default function Checkout({ isOpen, onClose }: CheckoutProps) {
-  const { items, totalPrice, clearCart } = useCart();
+  const { items, totalItems, totalPrice, clearCart } = useCart();
   const [step, setStep] = useState<Step>('details');
+  const [orderNumber, setOrderNumber] = useState('');
   const [formData, setFormData] = useState({
     email: '',
     firstName: '',
@@ -35,6 +36,7 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
 
   const handleSubmitPayment = (e: React.FormEvent) => {
     e.preventDefault();
+    setOrderNumber(Math.random().toString(36).substring(2, 8).toUpperCase());
     setStep('confirmation');
     clearCart();
   };
@@ -69,7 +71,7 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
           onClick={handleClose}
           className="absolute top-4 right-4 z-10 p-2 rounded-full bg-stone-800/80 border border-amber-900/30 hover:bg-stone-700 text-stone-400 hover:text-amber-300 transition-all"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5" aria-label="Close checkout" />
         </button>
 
         <div className="p-6 sm:p-8">
@@ -86,10 +88,10 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
                 Thank you for your purchase.
               </p>
               <p className="text-stone-500 text-sm mb-8">
-                Order #EB-{Math.random().toString(36).substring(2, 8).toUpperCase()}
+                Order #EB-{orderNumber}
               </p>
               <div className="bg-stone-800/50 rounded-xl p-4 mb-8 text-left">
-                <p className="text-sm text-stone-400 mb-1">We've sent a confirmation to:</p>
+                <p className="text-sm text-stone-400 mb-1">Demo order: nothing was charged or sent. Placed as:</p>
                 <p className="text-amber-200 font-medium">{formData.email || 'your email'}</p>
               </div>
               <button
@@ -126,7 +128,7 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
               <div className="bg-stone-800/50 rounded-xl p-4 mb-6 border border-stone-700/50">
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-sm text-stone-400">
-                    {items.length} item{items.length !== 1 ? 's' : ''} in cart
+                    {totalItems} item{totalItems !== 1 ? 's' : ''} in cart
                   </span>
                   <span className="text-lg font-bold text-amber-400">
                     ${totalPrice.toFixed(2)}
@@ -236,6 +238,9 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
                         className="w-full pl-10 pr-4 py-2.5 bg-stone-800 border border-stone-700 rounded-xl text-sm text-amber-50 placeholder:text-stone-600 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/40"
                         placeholder="4242 4242 4242 4242"
                         maxLength={19}
+                        inputMode="numeric"
+                        pattern="[0-9 ]{13,19}"
+                        title="13 to 19 digits"
                       />
                     </div>
                   </div>
@@ -250,6 +255,8 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
                         className="w-full px-4 py-2.5 bg-stone-800 border border-stone-700 rounded-xl text-sm text-amber-50 placeholder:text-stone-600 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/40"
                         placeholder="MM/YY"
                         maxLength={5}
+                        pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+                        title="MM/YY"
                       />
                     </div>
                     <div>
@@ -262,6 +269,9 @@ export default function Checkout({ isOpen, onClose }: CheckoutProps) {
                         className="w-full px-4 py-2.5 bg-stone-800 border border-stone-700 rounded-xl text-sm text-amber-50 placeholder:text-stone-600 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500/40"
                         placeholder="123"
                         maxLength={4}
+                        inputMode="numeric"
+                        pattern="[0-9]{3,4}"
+                        title="3 or 4 digits"
                       />
                     </div>
                   </div>
