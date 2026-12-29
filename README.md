@@ -1,11 +1,11 @@
 # Ember & Brew
 
-A specialty coffee shop front end, built with React, TypeScript, Tailwind CSS and Vite.
+A demonstration coffee shop, built with React, TypeScript, Tailwind CSS and Vite.
 
-- Browse coffees by roast, and search by name, origin, category or tasting note
-- Product details with roast, weight, intensity and tasting notes
-- A cart that survives a page reload (kept in the browser)
-- A three-step checkout **simulation**: no payment is taken, and no order or email is sent
+- Six coffees in roast order, with bags drawn as SVG
+- Filters, and a search over name, origin and taste
+- A cart that survives a page reload
+- A demo checkout. It asks for no card details, takes no payment and sends nothing
 
 ## Run it
 
@@ -15,6 +15,7 @@ You need Node.js 20 or newer.
 npm install
 npm run dev        # development server
 npm run typecheck  # TypeScript check
+npm test           # unit tests
 npm run build      # production build in dist/
 npm run preview    # serve the production build
 ```
@@ -23,8 +24,11 @@ npm run preview    # serve the production build
 
 | Path | What it holds |
 | --- | --- |
-| `src/data.ts` | The product catalogue and categories |
-| `src/context/CartContext.tsx` | Cart state and storage |
-| `src/components/` | Header, filters, product cards, cart and checkout |
+| `src/catalogue/` | The products, how they are drawn, and the filters |
+| `src/cart/` | Cart rules (`cart.ts`, no React), its context and its panel |
+| `src/checkout/` | The demo checkout |
+| `src/ui/` | Button, dialog, quantity picker and money format |
+
+Prices are whole cents, so totals never pick up rounding errors.
 
 There is no backend. Selling for real needs a server that owns prices and stock, plus a payment provider.

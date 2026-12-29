@@ -1,47 +1,28 @@
 @import "tailwindcss";
+@import "@fontsource-variable/familjen-grotesk";
+
+/* Coffee before it is brown: the pink and burgundy of a ripe coffee cherry */
+@theme {
+  --font-sans: "Familjen Grotesk Variable", "Trebuchet MS", sans-serif;
+  --color-blossom: #fdeceb;
+  --color-petal: #f7d2d3;
+  --color-cherry: #c8193c;
+  --color-cherry-deep: #9c0f2c;
+  --color-skin: #460a1d;
+}
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #1c1917;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #44403c;
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #57534e;
-  }
+  body { @apply bg-blossom text-skin font-sans text-lg antialiased; }
+  button { @apply cursor-pointer disabled:cursor-default; }
+  :focus-visible { outline: 3px solid var(--color-cherry); outline-offset: 3px; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(70 10 29 / 0.55); }
 }
 
-@layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 0.3s ease-out;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: arrive 0.22s ease-out; }
+  .bag { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1); transform-origin: 50% 100%; }
+  .group:hover .bag { transform: rotate(-3deg); }
 }
+
+@keyframes arrive { from { opacity: 0; transform: var(--arrive-from, translateY(16px)); } }
